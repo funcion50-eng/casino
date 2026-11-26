@@ -1,5 +1,11 @@
 # Gran Casino Royal 🎰
 
+## 👉 [¡JUGAR AHORA!](https://funcion50-eng.github.io/casino/)
+
+[![Jugar al Gran Casino Royal](https://img.shields.io/badge/%F0%9F%8E%B0%20JUGAR%20AHORA-Gran%20Casino%20Royal-d4af37?style=for-the-badge)](https://funcion50-eng.github.io/casino/)
+
+Enlace directo: **https://funcion50-eng.github.io/casino/**
+
 Casino de entretenimiento con **fichas virtuales gratuitas**. Se juega directamente en el navegador, también en el móvil.
 
 ## Juegos
