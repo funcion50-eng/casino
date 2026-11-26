@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Gran Casino Royal · Fichas virtuales</title>
+<meta name="description" content="Casino de entretenimiento con fichas virtuales gratuitas: tragaperras, ruleta, bacará, blackjack y Texas Hold'em.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎰</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#lobby" class="brand"><span class="brand-icon">♠</span> Gran Casino <em>Royal</em></a>
+  <div class="wallet">
+    <div class="level" title="Nivel: subes apostando y cada nivel te regala fichas">
+      <span id="lvl">Nv 1</span>
+      <div class="xpbar"><div id="xpfill"></div></div>
+    </div>
+    <div class="chips-box" title="Tus fichas virtuales">
+      <span class="chip-icon"></span><span id="chips">0</span>
+    </div>
+    <button class="btn small gold" id="btn-daily">🎁 <span class="hide-sm">Bono</span></button>
+    <button class="btn small" id="btn-missions">📜 <span class="hide-sm">Misiones</span></button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- LOBBY -->
+  <section id="view-lobby" class="view">
+    <div class="hero">
+      <h1>Gran Casino <em>Royal</em></h1>
+      <p>Juega gratis con fichas virtuales. Gana fichas jugando, con el bono diario, las misiones y subiendo de nivel.</p>
+    </div>
+    <h2 class="section-title">Tragaperras</h2>
+    <div class="grid" id="slot-cards"></div>
+    <h2 class="section-title">Mesas</h2>
+    <div class="grid">
+      <a class="game-card roulette-card" href="#ruleta"><div class="gc-art">🎡</div><h3>Ruleta Europea</h3><p>Pleno 35 a 1 · Docenas · Columnas · Rojo o negro</p></a>
+      <a class="game-card bj-card" href="#blackjack"><div class="gc-art">🂡</div><h3>Blackjack 21</h3><p>Blackjack paga 3 a 2 · Doblar y separar</p></a>
+      <a class="game-card bac-card" href="#bacara"><div class="gc-art">🂮</div><h3>Bacará</h3><p>Jugador, Banca o Empate 8 a 1</p></a>
+      <a class="game-card holdem-card" href="#holdem"><div class="gc-art">♠♥</div><h3>Texas Hold'em</h3><p>Póker contra 3 rivales · Ciegas 10/20</p></a>
+    </div>
+    <div class="howto">
+      <h3>¿Cómo consigo fichas?</h3>
+      <ul>
+        <li><b>Al empezar</b> recibes 1.000 fichas.</li>
+        <li><b>Bono diario</b>: entra cada día y cobra; la racha de días seguidos lo aumenta.</li>
+        <li><b>Misiones</b>: tres retos nuevos cada día con premio.</li>
+        <li><b>Niveles</b>: cada ficha apostada da experiencia y cada nivel nuevo te regala fichas.</li>
+        <li><b>Recarga gratis</b>: si te quedas casi sin fichas, espera unos minutos y recarga.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLOTS -->
+  <section id="view-slots" class="view hidden">
+    <div class="game-head"><a href="#lobby" class="back">← Lobby</a><h2 id="slot-title">Tragaperras</h2></div>
+    <div class="slot-machine" id="slot-machine">
+      <div class="slot-marquee" id="slot-marquee"></div>
+      <div class="slot-window" id="slot-window"></div>
+      <div class="slot-msg" id="slot-msg">¡Suerte!</div>
+      <div class="slot-controls">
+        <div class="stepper"><button class="btn small" id="slot-bet-down">−</button><div><small id="slot-bet-label">Apuesta</small><b id="slot-bet">10</b></div><button class="btn small" id="slot-bet-up">+</button></div>
+        <button class="btn big red" id="slot-spin">GIRAR</button>
+        <label class="auto"><input type="checkbox" id="slot-auto"> Auto</label>
+      </div>
+    </div>
+    <div class="paytable" id="slot-paytable"></div>
+  </section>
+
+  <!-- ROULETTE -->
+  <section id="view-ruleta" class="view hidden">
+    <div class="game-head"><a href="#lobby" class="back">← Lobby</a><h2>Ruleta Europea</h2></div>
+    <div class="roulette-wrap">
+      <div class="wheel-box">
+        <canvas id="wheel" width="560" height="560"></canvas>
+        <div class="last-results" id="rl-history"></div>
+      </div>
+      <div class="felt-panel">
+        <div class="board" id="rl-board"></div>
+        <div class="chip-rack" id="rl-chips"></div>
+        <div class="row-btns">
+          <span>Apostado: <b id="rl-total">0</b></span>
+          <button class="btn small" id="rl-clear">Borrar</button>
+          <button class="btn small" id="rl-repeat">Repetir</button>
+          <button class="btn small" id="rl-double">x2</button>
+          <button class="btn big red" id="rl-spin">GIRAR</button>
+        </div>
+        <div class="msg" id="rl-msg">Elige una ficha y pulsa en el tapete para apostar.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLACKJACK -->
+  <section id="view-blackjack" class="view hidden">
+    <div class="game-head"><a href="#lobby" class="back">← Lobby</a><h2>Blackjack 21</h2></div>
+    <div class="table felt">
+      <div class="table-rules">La banca se planta en 17 · Blackjack paga 3 a 2</div>
+      <div class="hand-area"><div class="hand-label">Banca <span id="bj-dealer-total"></span></div><div class="cards" id="bj-dealer"></div></div>
+      <div class="msg center" id="bj-msg">Haz tu apuesta</div>
+      <div class="player-hands" id="bj-player"></div>
+      <div class="controls" id="bj-bet-controls">
+        <div class="chip-rack" id="bj-chips"></div>
+        <div class="row-btns"><span>Apuesta: <b id="bj-bet">0</b></span><button class="btn small" id="bj-clear">Borrar</button><button class="btn big red" id="bj-deal">REPARTIR</button></div>
+      </div>
+      <div class="controls hidden" id="bj-play-controls">
+        <div class="row-btns">
+          <button class="btn" id="bj-hit">Pedir</button>
+          <button class="btn" id="bj-stand">Plantarse</button>
+          <button class="btn" id="bj-double">Doblar</button>
+          <button class="btn" id="bj-split">Separar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACCARAT -->
+  <section id="view-bacara" class="view hidden">
+    <div class="game-head"><a href="#lobby" class="back">← Lobby</a><h2>Bacará</h2></div>
+    <div class="table felt">
+      <div class="table-rules">Jugador 1 a 1 · Banca 0,95 a 1 (5 % de comisión) · Empate 8 a 1</div>
+      <div class="bac-hands">
+        <div class="hand-area"><div class="hand-label">Jugador <span id="bc-p-total"></span></div><div class="cards" id="bc-player"></div></div>
+        <div class="hand-area"><div class="hand-label">Banca <span id="bc-b-total"></span></div><div class="cards" id="bc-banker"></div></div>
+      </div>
+      <div class="msg center" id="bc-msg">Apuesta a Jugador, Banca o Empate</div>
+      <div class="bac-bets">
+        <div class="bac-spot" data-spot="player"><span>JUGADOR</span><small>1 : 1</small><b class="spot-amt" id="bc-amt-player"></b></div>
+        <div class="bac-spot tie" data-spot="tie"><span>EMPATE</span><small>8 : 1</small><b class="spot-amt" id="bc-amt-tie"></b></div>
+        <div class="bac-spot banker" data-spot="banker"><span>BANCA</span><small>0,95 : 1</small><b class="spot-amt" id="bc-amt-banker"></b></div>
+      </div>
+      <div class="chip-rack" id="bc-chips"></div>
+      <div class="row-btns"><button class="btn small" id="bc-clear">Borrar</button><button class="btn small" id="bc-repeat">Repetir</button><button class="btn big red" id="bc-deal">REPARTIR</button></div>
+      <div class="roadmap" id="bc-road"></div>
+    </div>
+  </section>
+
+  <!-- HOLD'EM -->
+  <section id="view-holdem" class="view hidden">
+    <div class="game-head"><a href="#lobby" class="back">← Lobby</a><h2>Texas Hold'em</h2></div>
+    <div class="poker-table felt" id="pk-table">
+      <div class="seat" id="seat-1"></div>
+      <div class="seat" id="seat-2"></div>
+      <div class="seat" id="seat-3"></div>
+      <div class="board-center">
+        <div class="pot">Bote: <b id="pk-pot">0</b></div>
+        <div class="cards community" id="pk-board"></div>
+        <div class="msg center" id="pk-msg"></div>
+      </div>
+      <div class="seat hero-seat" id="seat-0"></div>
+    </div>
+    <div class="controls" id="pk-join">
+      <div class="row-btns"><span>Entrada a la mesa: <b id="pk-buyin-val">1000</b> fichas</span><button class="btn big red" id="pk-sit">SENTARSE</button></div>
+    </div>
+    <div class="controls hidden" id="pk-actions">
+      <div class="row-btns">
+        <button class="btn" id="pk-fold">Retirarse</button>
+        <button class="btn" id="pk-check">Pasar</button>
+        <button class="btn" id="pk-call">Igualar</button>
+      </div>
+      <div class="raise-row">
+        <input type="range" id="pk-raise-range" min="0" max="100" value="0">
+        <button class="btn small" data-raise="half">½ bote</button>
+        <button class="btn small" data-raise="pot">Bote</button>
+        <button class="btn small" data-raise="all">Todo</button>
+        <button class="btn red" id="pk-raise">Subir <b id="pk-raise-val">0</b></button>
+      </div>
+    </div>
+    <div class="row-btns"><button class="btn small hidden" id="pk-next">Siguiente mano</button><button class="btn small hidden" id="pk-leave">Levantarse de la mesa</button></div>
+  </section>
+</main>
+
+<footer class="disclaimer">
+  <p><b>Solo entretenimiento.</b> Las fichas son virtuales y gratuitas: no se compran con dinero real ni se pueden canjear por dinero ni premios. Se guardan solo en tu navegador.</p>
+</footer>
+
+<div class="modal hidden" id="modal"><div class="modal-box"><button class="modal-x" id="modal-x">×</button><div id="modal-body"></div></div></div>
+<div id="toasts"></div>
+
+<script src="js/core.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/slots.js"></script>
+<script src="js/roulette.js"></script>
+<script src="js/blackjack.js"></script>
+<script src="js/baccarat.js"></script>
+<script src="js/holdem.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
